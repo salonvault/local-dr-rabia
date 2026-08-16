@@ -1,115 +1,72 @@
-import Image from "next/image";
-import { Play, Star } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 import Reveal from "./Reveal";
 
-const textReviews = [
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/place/Dr+Rabia+Abid+Mughal/@32.1772023,74.1897814,17z/data=!3m1!4b1!4m6!3m5!1s0x6a6b84fd8b90c42f:0x2d66f4625513a4f!8m2!3d32.1772023!4d74.1897814!16s%2Fg%2F11msw6hf5_?entry=ttu";
+
+const reviewThemes = [
   {
-    name: "Mina R.",
-    service: "Signature Facial",
-    image: "/assets/result.jpeg",
-    text: "The facial felt calm and personal, and my skin looked rested without looking overdone. It was exactly the hour I needed.",
+    title: "Listen first",
+    text: "Your symptoms, history, routine, and treatment goals are considered before care is recommended.",
   },
   {
-    name: "Sara K.",
-    service: "Brow Sculpting",
-    image: "/assets/service8.jpeg",
-    text: "My brows finally look soft and balanced. The whole appointment felt thoughtful, gentle, and very premium.",
+    title: "Explain clearly",
+    text: "You receive straightforward guidance about suitable options, timelines, aftercare, and follow-up.",
   },
   {
-    name: "Aaliyah W.",
-    service: "Glow Therapy",
-    image: "/assets/facial2.jpeg",
-    text: "I booked glow therapy before a dinner and left looking fresh, not heavy. The aftercare was simple and actually useful.",
+    title: "Treat responsibly",
+    text: "Skin, hair, nail, and aesthetic concerns are approached with patient safety and realistic expectations in mind.",
   },
 ];
-
-const imageCards = [
-  { name: "Leila T.", service: "Head & Scalp Ritual", image: "/assets/review1.jpeg" },
-  { name: "Nora M.", service: "Hydration Treatment", image: "/assets/review3.jpeg" },
-  { name: "Maya L.", service: "Hydra Facial", image: "/assets/review4.jpeg" },
-  { name: "Elena P.", service: "Body Treatment", image: "/assets/review2.jpeg" },
-];
-
-function ReviewCard({ name, service, image, text }: { name: string; service: string; image: string; text: string }) {
-  return (
-    <article className="rounded-[8px] border border-[rgba(169,104,50,0.18)] bg-[linear-gradient(135deg,#fff8ef_0%,#f4e6d6_48%,#e8d9c8_100%)] p-5 shadow-[0_14px_34px_rgba(107,73,50,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(107,73,50,0.14)]">
-      <div className="flex items-center gap-3">
-        <div className="relative h-10 w-10 overflow-hidden rounded-full bg-[var(--color-primary-3)]">
-          <Image src={image} alt={`${name} portrait`} fill sizes="40px" className="object-cover" />
-        </div>
-        <div>
-          <p className="text-[13px] font-extrabold text-[var(--color-foreground)]">{name}</p>
-          <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary-1)]">{service}</p>
-        </div>
-      </div>
-      <div className="mt-5 flex gap-1 text-[var(--color-primary-1)]" aria-hidden="true">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <Star key={index} className="h-3.5 w-3.5 fill-current" />
-        ))}
-      </div>
-      <p className="mt-5 text-[12px] leading-[1.7] text-[var(--color-ink-2)]">&quot;{text}&quot;</p>
-    </article>
-  );
-}
-
-function ImageReviewCard({ name, service, image, tall = false }: { name: string; service: string; image: string; tall?: boolean }) {
-  return (
-    <article className={`relative overflow-hidden rounded-[8px] bg-[var(--color-primary-3)] shadow-[0_14px_34px_rgba(107,73,50,0.1)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_52px_rgba(107,73,50,0.18)] ${tall ? "min-h-[410px]" : "min-h-[280px]"}`}>
-      <Image src={image} alt={`${name} Aurelia testimonial result`} fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(48,37,31,0)_38%,rgba(48,37,31,0.68)_100%)]" />
-      <button
-        type="button"
-        aria-label={`Play ${name} testimonial`}
-        className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/92 text-[var(--color-primary-1)] shadow-[0_12px_30px_rgba(48,37,31,0.2)]"
-      >
-        <Play className="ml-0.5 h-4 w-4 fill-current" />
-      </button>
-      <div className="absolute bottom-5 left-5 right-5 text-white">
-        <p className="text-[14px] font-extrabold">{name}</p>
-        <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.08em] text-white/74">
-          {service}
-        </p>
-      </div>
-    </article>
-  );
-}
 
 export default function TestimonialsSection() {
   return (
     <section id="testimonials" className="bg-[var(--warm-cream)] py-14 text-[var(--color-foreground)] lg:py-20">
       <div className="container">
-        <div className="mx-auto mb-9 max-w-[760px] text-center">
-          <p className="eyebrow">Reviews</p>
-          <div className="mt-3">
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="rounded-[16px] bg-gradient-to-r from-[var(--color-primary-1)] to-[var(--color-primary-2)] p-7 text-white shadow-[var(--shadow-lift)] sm:p-9">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-white/70">Google reviews</p>
+            <div className="mt-7 flex items-end gap-3">
+              <span className="font-heading text-[clamp(76px,10vw,126px)] leading-[0.72]">71</span>
+              <span className="pb-1 text-[14px] font-bold text-white/80">public reviews</span>
+            </div>
+            <p className="mt-7 max-w-[390px] text-[13px] leading-[1.75] text-white/76">
+              Read recent patient feedback and confirm the latest listing details directly on Google Maps.
+            </p>
+            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[12px] font-extrabold text-[var(--color-primary-1)] transition hover:-translate-y-0.5">
+              Read Google reviews
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="rounded-[16px] border border-[var(--color-bordercol)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-9">
+            <p className="eyebrow">Patient-centred dermatology</p>
             <Reveal>
-              <h2 className="heading-h2 mx-auto max-w-[660px]">
-                Trusted by women who wanted{" "}
-                <span className="inline-block rounded-[7px] bg-[var(--color-primary-1)] px-2 text-white">
-                  personal care
-                </span>
-                .
+              <h2 className="heading-h2 mt-3 max-w-[680px]">
+                Care built around clear guidance and{" "}
+                <span className="inline-block rounded-[7px] bg-[var(--color-primary-1)] px-2 text-white">individual needs.</span>
               </h2>
             </Reveal>
-            
-          </div>
-        </div>
 
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          <div className="grid gap-3">
-            <ReviewCard {...textReviews[0]} />
-            <ImageReviewCard {...imageCards[0]} tall />
-          </div>
-          <div className="grid gap-3">
-            <ImageReviewCard {...imageCards[1]} tall />
-            <ReviewCard {...textReviews[1]} />
-          </div>
-          <div className="grid gap-3">
-            <ReviewCard {...textReviews[2]} />
-            <ImageReviewCard {...imageCards[2]} tall />
-          </div>
-          <div className="grid gap-3">
-            <ImageReviewCard {...imageCards[3]} tall />
-            <ReviewCard {...textReviews[0]} />
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              {reviewThemes.map((theme) => (
+                <article key={theme.title} className="rounded-[10px] bg-[var(--color-primary-3)] p-5">
+                  <h3 className="font-heading text-[27px] leading-none">{theme.title}</h3>
+                  <p className="mt-3 text-[12px] leading-[1.65] text-[var(--color-ink-2)]">{theme.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-[10px] border border-[var(--color-bordercol)] p-4 text-[12px] font-bold transition hover:border-[var(--color-primary-1)]">
+                <MapPin className="h-5 w-5 text-[var(--color-primary-1)]" />
+                Gill Road, Civil Lines, Gujranwala
+              </a>
+              <a href="https://wa.me/923025555466" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-[10px] border border-[var(--color-bordercol)] p-4 text-[12px] font-bold transition hover:border-[var(--color-primary-1)]">
+                <MessageCircle className="h-5 w-5 text-[var(--color-primary-1)]" />
+                WhatsApp 0302 5555466
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -2,20 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AURELIA Beauty & Wellness",
-    short_name: "AURELIA",
-    description: "Thoughtful beauty rituals for your most radiant self.",
+    name: "Dr. Rabia Abid Mughal Dermatologist",
+    short_name: "Dr. Rabia",
+    description: "Evidence-based skin, hair, nail, and aesthetic dermatology care in Gujranwala.",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#FAF7F2",
-    theme_color: "#A96832",
-    icons: [
-      {
-        src: "/assets/aurelia-hero.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-    ],
+    background_color: "#F5F9FF",
+    theme_color: "#0066B3",
   };
 }
