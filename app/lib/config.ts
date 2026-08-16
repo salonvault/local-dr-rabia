@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-export const BASE_URL = "https://www.dr-rabia.vercel.app";
-
+export const BASE_URL = "https://dr-rabia.vercel.app";
 const title = "Dr. Rabia Abid Mughal | Dermatologist in Gujranwala";
 const description =
   "Consult Dr. Rabia Abid Mughal for evidence-based skin, hair, nail, and aesthetic dermatology care in Civil Lines, Gujranwala. Call or WhatsApp 0302 5555466.";
